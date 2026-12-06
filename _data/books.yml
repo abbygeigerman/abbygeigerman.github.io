@@ -1,0 +1,48 @@
+# One place for every book. The homepage, the Books page and each book page read from here.
+# To update a status, change `status` (and `status_style: solid` for released books).
+# Statuses for Potentia and Book 2 were carried over loosely from the old site; please update them.
+
+- id: the-power-of-shadows
+  title: The Power of Shadows
+  url: /the-power-of-shadows/
+  series: The Power of Shadows, book one
+  genre: YA fantasy romance
+  status: Out now
+  status_style: solid
+  released: true
+  cover: /assets/img/books/power-of-shadows-480.jpg
+  cover_large: /assets/img/books/power-of-shadows-900.jpg
+  cover_alt: "The Power of Shadows cover: two hands reaching around a sword beneath the phases of the moon"
+  hook: Princess Estyn was born on the wrong day.
+  short: YA romantasy with castles, seasonal magic and a spunky heroine.
+  isbn: "9798989215706"
+  buy:
+    - name: Amazon
+      url: https://www.amazon.com/dp/B0CJJ313XJ
+    - name: Barnes & Noble
+      url: https://www.barnesandnoble.com/w/book/1144229319?ean=9798989215706
+  goodreads: https://www.goodreads.com/book/show/199913164-the-power-of-shadows
+
+- id: potentia
+  title: Potentia
+  genre: Dark academia fantasy romance
+  status: In progress
+  released: false
+  cover: /assets/img/books/potentia.webp
+  cover_alt: Placeholder cover for Potentia
+  short: Dark academia fantasy about defying the laws of physics.
+  about: >-
+    Margot and Felix gain admittance to the most exclusive research university in the country,
+    and discover that in Potentia, the closed-off capital city in the heart of the mountains,
+    people can defy the laws of physics entirely.
+  link: /2025-06-08-beta-read-potentia/
+
+- id: the-power-of-shadows-2
+  title: The Power of Shadows, book two
+  series: The Power of Shadows, book two
+  genre: YA fantasy romance
+  status: In progress
+  released: false
+  cover: /assets/img/books/power-of-shadows-2.webp
+  cover_alt: Placeholder cover for The Power of Shadows book two
+  short: Estyn's story continues.

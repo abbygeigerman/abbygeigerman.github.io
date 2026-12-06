@@ -1,0 +1,13 @@
+{%- comment -%} Book-spine shelf motif. Pass cover=true to stand The Power of Shadows face-out in the middle. Spines are drawn by site.js. {%- endcomment -%}
+<div class="shelf" data-shelf>
+  <svg aria-hidden="true" focusable="false"></svg>
+  {% if include.cover %}
+  <a class="faceout" href="{{ '/the-power-of-shadows/' | relative_url }}">
+    <img src="{{ '/assets/img/books/power-of-shadows-480.jpg' | relative_url }}"
+         srcset="{{ '/assets/img/books/power-of-shadows-480.jpg' | relative_url }} 480w, {{ '/assets/img/books/power-of-shadows-900.jpg' | relative_url }} 900w"
+         sizes="(min-width: 760px) 210px, 150px" width="480" height="741"
+         alt="The Power of Shadows by Abby Geigerman" fetchpriority="high">
+    <span class="hand" aria-hidden="true">out now!</span>
+  </a>
+  {% endif %}
+</div>

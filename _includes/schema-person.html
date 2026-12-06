@@ -1,0 +1,14 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "{{ site.url }}/#abby",
+  "name": "Abby Geigerman",
+  "url": "{{ site.url }}/",
+  "image": "{{ '/assets/img/abby-1000.jpg' | absolute_url }}",
+  "jobTitle": "Author",
+  "description": "YA fantasy author of The Power of Shadows.",
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Rice University" },
+  "sameAs": [{% for link in site.social.links %}"{{ link }}"{% unless forloop.last %}, {% endunless %}{% endfor %}]
+}
+</script>

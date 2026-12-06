@@ -1,57 +1,99 @@
 ---
 layout: home
-title: Abby Geigerman
-subtitle: Fantasy author, tea drinker, book lover
-description: "Official author website for Abby Geigerman, writer of young adult fantasy books such as The Power of Shadows."
+description: >-
+  Abby Geigerman is a YA fantasy author. Read The Power of Shadows, a romantasy about a princess
+  with newly awakened shadow magic, follow her writing process on YouTube and join her newsletter.
+preload_image: /assets/img/books/power-of-shadows-480.jpg
 ---
-    <!-- Books Section -->
-     <!-- Book Showcase Section -->
-     <section id="book-showcase" style="text-align: center; margin: 50px 0;">
-        <h2>Explore My Books</h2>
-        <p style="margin-bottom:20px">Discover the worlds I've created. Click on any of the book links to learn more!</p>
-      
-        <div style="display: flex; justify-content: center; gap: 20px;">
-      
-          <!-- Book 1 -->
-          <div style="width: 200px;">
-            <a href="2025-05-18-the-power-of-shadows">
-            <img src="assets/img/the_power_of_shadows_cover.jpg" alt="The Power of Shadows" style="width: 100%; height: auto;">
-            </a>
-            <h3>The Power of Shadows</h3>
-            <p>YA Romantasy with castles, seasonal magic, and a spunky heroine. Out now!</p>
-            <a href="2025-05-18-the-power-of-shadows">Learn More</a>
-          </div>
-      
-          <!-- Book 2 -->
-          <div style="width: 200px;">
-            <img src="assets/img/Potentia-Stand-in.webp" alt="Potentia" style="width: 100%; height: auto;">
-            <h3>Potentia</h3>
-            <p>Dark academia fantasy about defying the laws of physics</p>
-            <p style="color:#3C721D">Beta Reading<br>Aug 2025</p>
-          </div>
-      
-          <!-- Book 3 -->
-          <div style="width: 200px;">
-            <img src="assets/img/The-Power-of-Shadows-Book-2.webp" alt="The Power of Shadows #2" style="width: 100%; height: auto;">
-            <h3>The Power of Shadows #2</h3>
-            <p>The second installment in Estyn's story...</p>
-            <p style="color:#3C721D">Spring 2026</p>
-          </div>
-      
-        </div>
-      </section>
+{% assign featured = site.data.books | where: "id", "the-power-of-shadows" | first %}
 
-
-      <h2 style="text-align: center;">Get the Latest Updates</h2>
-<div style="position: relative; padding-bottom: 66.66%; height: 0; overflow: hidden; max-width: 100%; margin-top: 20px; margin-bottom: 30px">
-    <iframe 
-      src="https://abbygeigerman.substack.com/embed"
-      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:1px solid #EEE; background:white;"
-      frameborder="0"
-      scrolling="no"
-      allowfullscreen>
-    </iframe>
+<header class="hero">
+  <div class="wrap">
+    <h1 class="wordmark">Abby Geigerman</h1>
+    <p class="role">Fantasy author</p>
+    {% if site.brand_tagline != "" %}<p class="tagline">{{ site.brand_tagline }}</p>{% endif %}
+    <div class="btn-row">
+      <a class="btn" href="{{ featured.url | relative_url }}">Read The Power of Shadows</a>
+      <a class="btn btn-ghost" href="#newsletter">Join my newsletter</a>
+    </div>
   </div>
+  <div class="wrap">
+    {% include shelf.html cover=true %}
+  </div>
+</header>
 
+<section class="on-field band" id="books" aria-labelledby="books-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="books-title">The books</h2>
+      <a class="more" href="{{ '/books/' | relative_url }}">All books</a>
+    </div>
+    <ul class="book-grid">
+      {% for b in site.data.books %}
+      <li class="book-card{% if forloop.first %} featured{% endif %}">
+        {% if b.url %}<a href="{{ b.url | relative_url }}" tabindex="-1" aria-hidden="true">{% endif %}
+          <img class="cover" src="{{ b.cover | relative_url }}" alt="{{ b.cover_alt }}" width="480" height="720" loading="lazy" decoding="async">
+        {% if b.url %}</a>{% endif %}
+        <div class="body">
+          <h3>{% if b.url %}<a href="{{ b.url | relative_url }}">{{ b.title }}</a>{% else %}{{ b.title }}{% endif %}</h3>
+          <p>{{ b.short }}</p>
+          <span class="chip{% if b.status_style == 'solid' %} chip-solid{% endif %}">{{ b.status }}</span>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
 
-  <hr style="border: none; height: 2px; background-color: #234111; width: 90%;">
+<section class="band" id="opening" aria-labelledby="opening-title">
+  <div class="wrap opening">
+    <blockquote id="opening-title">{{ featured.hook }}</blockquote>
+    <div>
+      <p class="lede">While her solstice-born brothers command vines and lions, Estyn swallows medication to dull her thought-shattering headaches. When the warring kingdom kidnaps her little brother on the last night of her courtship competition, she runs straight into a rebel base, where her headaches fade and dangerous, semi-sentient shadows stir at her feet.</p>
+      <p class="meta-line">The Power of Shadows · {{ featured.genre }}</p>
+      <div class="btn-row" style="margin-top:24px">
+        {% for s in featured.buy %}<a class="btn{% unless forloop.first %} btn-ghost{% endunless %}" href="{{ s.url }}" rel="noopener">{{ s.name }}</a>{% endfor %}
+      </div>
+      <a class="more" href="{{ featured.url | relative_url }}" style="margin-top:8px">View book</a>
+    </div>
+  </div>
+</section>
+
+{% include newsletter.html %}
+
+<section class="band" id="reset">
+  <div class="wrap pair">
+    <div class="card on-field">
+      <span class="caption">Free printable</span>
+      <h2 style="font-size:28px">End of Year Writing Reset</h2>
+      <p>A 7-page workbook to set 2027 up as your best writing year yet. No sign-up needed.</p>
+      <ul class="steps"><li>Reflect</li><li>Reorganize</li><li>Recharge</li><li>Routine</li></ul>
+      <a class="btn" href="{{ '/writing-reset/' | relative_url }}">Get the workbook</a>
+    </div>
+    <div class="card outline">
+      <div class="mini-shelf" aria-hidden="true">
+        <span style="height:80%;background:var(--spine-1)"></span><span style="height:62%;background:var(--spine-3)"></span><span style="height:94%;background:var(--spine-2)"></span><span style="height:70%;background:var(--spine-4)"></span><span style="height:86%;background:var(--spine-3)"></span><span style="height:66%;background:var(--spine-1)"></span><span style="height:98%;background:var(--spine-2)"></span>
+      </div>
+      <span class="caption">On YouTube</span>
+      <h2 style="font-size:28px">Writing alongside a 9-to-5</h2>
+      <p>Drafting, revising, reading and everything in between, filmed as it happens.</p>
+      <a class="btn" href="https://youtube.com/@abbygeigerman" rel="noopener">Watch on YouTube</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about" style="padding-top:0" aria-labelledby="about-title">
+  <div class="wrap about">
+    <img class="portrait" src="{{ '/assets/img/abby-600.jpg' | relative_url }}"
+         srcset="{{ '/assets/img/abby-600.jpg' | relative_url }} 600w, {{ '/assets/img/abby-1000.jpg' | relative_url }} 1000w"
+         sizes="(min-width: 760px) 420px, 92vw" width="600" height="600"
+         alt="Abby Geigerman smiling and holding a copy of The Power of Shadows" loading="lazy" decoding="async">
+    <div>
+      <h2 id="about-title">Hello, I'm Abby</h2>
+      <p style="margin-top:16px">I write fantastical, immersive stories full of feet-kicking romance, powerful women, unique magic systems and found families. I'm a tea-loving hopeless romantic with a computer science degree from Rice, and I still stack books on my desk like a dragon hoarding treasure.</p>
+      <p class="caption" style="margin-bottom:8px">On my shelf lately</p>
+      <ul class="favs"><li>This Is How You Lose the Time War</li><li>Red City</li><li>Into the Blue</li><li>Word by Word: The Secret Life of Dictionaries</li><li>Tiny Experiments: How to Live Freely in a Goal-Obsessed World</li></ul>
+      <a class="more" href="{{ '/aboutme/' | relative_url }}">More about me</a>
+    </div>
+  </div>
+</section>

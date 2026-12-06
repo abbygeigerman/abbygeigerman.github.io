@@ -1,0 +1,33 @@
+---
+layout: base
+---
+{% assign b = site.data.books | where: "id", page.book | first %}
+<article>
+  <div class="wrap book-hero">
+    <img class="cover-lg" src="{{ b.cover | relative_url }}"
+         {% if b.cover_large %}srcset="{{ b.cover | relative_url }} 480w, {{ b.cover_large | relative_url }} 900w" sizes="(min-width: 820px) 380px, 70vw"{% endif %}
+         width="480" height="741" alt="{{ b.cover_alt }}" fetchpriority="high">
+    <div>
+      <h1>{{ b.title }}</h1>
+      <p class="kicker">{{ b.series | default: b.genre }}</p>
+      <span class="chip{% if b.status_style == 'solid' %} chip-solid{% endif %}">{{ b.status }}</span>
+      {% if b.hook %}<p class="opening-line">{{ b.hook }}</p>{% endif %}
+      <div class="prose">
+      {{ content }}
+      </div>
+      {% if b.buy %}
+      <h2 style="font-size:24px;margin:32px 0 12px">Where to get it</h2>
+      <div class="btn-row">
+        {% for s in b.buy %}<a class="btn{% unless forloop.first %} btn-ghost{% endunless %}" href="{{ s.url }}" rel="noopener">{{ s.name }}</a>{% endfor %}
+      </div>
+      <p class="caption" style="margin-top:12px">Or ask for it at your local bookstore or library.</p>
+      {% endif %}
+      <dl class="facts">
+        <dt>Genre</dt><dd>{{ b.genre }}</dd>
+        {% if b.isbn %}<dt>ISBN</dt><dd>{{ b.isbn }}</dd>{% endif %}
+        {% if b.goodreads %}<dt>Reviews</dt><dd><a href="{{ b.goodreads }}" rel="noopener">Read reviews on Goodreads</a></dd>{% endif %}
+      </dl>
+    </div>
+  </div>
+</article>
+{% include newsletter.html %}

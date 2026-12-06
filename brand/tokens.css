@@ -1,0 +1,68 @@
+/* Abby Geigerman Brand Assets Book — generated from tokens.json */
+:root, [data-theme="light-a"] {
+  --ground: #eee8d1;
+  --nav: #eee8d1;
+  --depth: #29100c;
+  --on-depth: #eee8d1;
+  --field: #b3c1ac;
+  --on-field: #3f1922;
+  --ink: #3f1922;
+  --accent: #464c49;
+  --spine-1: #3f1922;
+  --spine-2: #b3c1ac;
+  --spine-3: #b39b88;
+  --spine-4: #464c49;
+  --darcy-cream: #eee8d1;
+  --bennet-sage: #b3c1ac;
+  --ardently-tan: #b39b88;
+  --apollo-slate: #464c49;
+  --night-bordeaux: #3f1922;
+  --black-fig: #29100c;
+}
+[data-theme="evening"] {
+  --ground: #3f1922;
+  --nav: #29100c;
+  --depth: #29100c;
+  --on-depth: #eee8d1;
+  --field: #b3c1ac;
+  --on-field: #3f1922;
+  --ink: #eee8d1;
+  --accent: #b3c1ac;
+  --spine-1: #b3c1ac;
+  --spine-2: #eee8d1;
+  --spine-3: #b39b88;
+  --spine-4: #464c49;
+  --darcy-cream: #eee8d1;
+  --bennet-sage: #b3c1ac;
+  --ardently-tan: #b39b88;
+  --apollo-slate: #464c49;
+  --night-bordeaux: #3f1922;
+  --black-fig: #29100c;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 999px;
+  --font-script: 'Pinyon Script', cursive;
+  --font-serif: 'EB Garamond', Garamond, Georgia, serif;
+  --font-thumb: Georgia, 'Times New Roman', serif;
+  --font-hand: 'Abby Hand', cursive;
+}
+.wordmark { font-family: var(--font-script); font-size: 72px; line-height: 1; font-weight: 400; }
+.monogram { font-family: var(--font-script); font-size: 40px; line-height: 1; font-weight: 400; }
+.h1 { font-family: var(--font-serif); font-size: 44px; line-height: 1.1; font-weight: 500; }
+.h2 { font-family: var(--font-serif); font-size: 30px; line-height: 1.2; font-weight: 500; }
+.body { font-family: var(--font-serif); font-size: 18px; line-height: 1.6; font-weight: 400; }
+.caption { font-family: var(--font-serif); font-size: 14px; line-height: 1.4; font-weight: 400; }
+.video-text { font-family: var(--font-serif); font-size: 56px; line-height: 1.1; font-weight: 500; }
+.thumb-headline { font-family: var(--font-thumb); font-size: 120px; line-height: 1; font-weight: 700; }
+.thumb-accent { font-family: var(--font-thumb); font-size: 120px; line-height: 1; font-weight: 700; font-style: italic; }
+.hand-note { font-family: var(--font-hand); font-size: 32px; line-height: 1.2; font-weight: 400; }

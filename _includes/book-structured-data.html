@@ -1,0 +1,22 @@
+{% assign b = site.data.books | where: "id", page.book | first %}
+{% if b %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": {{ b.title | jsonify }},
+  "url": "{{ b.url | absolute_url }}",
+  "image": "{{ b.cover_large | default: b.cover | absolute_url }}",
+  "description": {{ page.description | jsonify }},
+  "genre": {{ b.genre | jsonify }},
+  "inLanguage": "en",
+  "author": { "@type": "Person", "@id": "{{ site.url }}/#abby", "name": "Abby Geigerman", "url": "{{ site.url }}/" }{% if b.isbn %},
+  "isbn": "{{ b.isbn }}"{% endif %}{% if b.series %},
+  "isPartOf": { "@type": "BookSeries", "name": "The Power of Shadows" }{% endif %}{% if b.goodreads %},
+  "sameAs": ["{{ b.goodreads }}"]{% endif %}{% if b.buy %},
+  "offers": [{% for s in b.buy %}
+    { "@type": "Offer", "url": "{{ s.url }}", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": {{ s.name | jsonify }} } }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]{% endif %}
+}
+</script>
+{% endif %}

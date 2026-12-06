@@ -1,0 +1,31 @@
+---
+layout: base
+title: Books
+description: >-
+  All books by YA fantasy author Abby Geigerman: The Power of Shadows, its sequel, and Potentia,
+  a dark academia fantasy romance. Blurbs, release status and where to buy.
+permalink: /books/
+---
+<header class="page-head">
+  <div class="wrap">
+    <h1>Books</h1>
+    <p class="sub">Fantasy with feet-kicking romance, powerful women and unusual magic.</p>
+  </div>
+</header>
+<div class="wrap" style="padding-bottom:clamp(48px,9vw,96px)">
+  {% for b in site.data.books %}
+  <section class="book-row" aria-labelledby="book-{{ b.id }}">
+    {% if b.url %}<a href="{{ b.url | relative_url }}" tabindex="-1" aria-hidden="true">{% endif %}
+      <img class="cover" src="{{ b.cover | relative_url }}" alt="{{ b.cover_alt }}" width="480" height="720" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">
+    {% if b.url %}</a>{% endif %}
+    <div class="body">
+      <span class="chip{% if b.status_style == 'solid' %} chip-solid{% endif %}">{{ b.status }}</span>
+      <h2 id="book-{{ b.id }}">{{ b.title }}</h2>
+      <p class="hook" style="margin:0">{{ b.genre }}</p>
+      <p>{% if b.hook %}{{ b.hook }} {% endif %}{{ b.about | default: b.short }}</p>
+      {% if b.url %}<a class="more" href="{{ b.url | relative_url }}">View book</a>{% elsif b.link %}<a class="more" href="{{ b.link | relative_url }}">Read the announcement</a>{% endif %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% include newsletter.html %}

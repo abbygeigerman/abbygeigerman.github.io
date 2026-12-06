@@ -24,3 +24,4 @@ gem 'jekyll-sitemap'
 gem 'jekyll-seo-tag'
 
 gem 'jekyll-compress-images'
+gem 'jekyll-redirect-from'
